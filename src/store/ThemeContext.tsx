@@ -10,29 +10,13 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
-// Initialize theme BEFORE React renders - prevents flash
-function getInitialTheme(): Theme {
-  if (typeof window !== 'undefined') {
-    const stored = localStorage.getItem('nexus_theme') as Theme | null
-    if (stored) return stored
-    // Respect system preference as fallback
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark'
-  }
-  return 'dark'
-}
-
-// Apply theme to document immediately (run once at module load)
-if (typeof document !== 'undefined') {
-  const initialTheme = getInitialTheme()
-  if (initialTheme === 'dark') {
-    document.documentElement.classList.add('dark')
-  } else {
-    document.documentElement.classList.remove('dark')
-  }
-}
-
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(getInitialTheme)
+  const [theme, setThemeState] = useState<Theme>(() => {
+    if (typeof window !== 'undefined') {
+      return (localStorage.getItem('nexus_theme') as Theme) || 'dark'
+    }
+    return 'dark'
+  })
 
   useEffect(() => {
     const root = document.documentElement
