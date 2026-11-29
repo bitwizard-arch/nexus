@@ -31,7 +31,6 @@ NEXUS is a professional-grade, futuristic web intelligence dashboard designed to
 ---
 
 ## Project Structure
-
 ```text
 nexus/
 ├── docs/                        # Architecture & Learning Documentation
