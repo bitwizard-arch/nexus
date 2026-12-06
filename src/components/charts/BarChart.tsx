@@ -21,7 +21,7 @@ export interface BarChartSeries {
   dataKey: string
   name: string
   color?: string
-  radius?: number[]
+  radius?: [number, number, number, number]
 }
 
 export interface BarChartProps {
@@ -90,8 +90,13 @@ export function BarChart({
               axisLine={{ stroke: 'var(--nexus-border)' }}
               tickLine={false}
               interval="preserveStartEnd"
-            >
-              {xAxisLabel && (
+            />
+            <YAxis
+              tick={{ fill: 'var(--nexus-muted)', fontSize: 11 }}
+              axisLine={false}
+              tickLine={false}
+            />
+            {xAxisLabel && (
               <Label
                 value={xAxisLabel}
                 position="insideBottomRight"
@@ -100,23 +105,16 @@ export function BarChart({
                 fontSize={11}
               />
             )}
-            </XAxis>
-            <YAxis
-              tick={{ fill: 'var(--nexus-muted)', fontSize: 11 }}
-              axisLine={false}
-              tickLine={false}
-            >
-              {yAxisLabel && (
+            {yAxisLabel && (
               <Label
-                value={yAxisLabel}
                 angle={-90}
                 position="insideTopLeft"
                 offset={20}
                 fill="var(--nexus-muted)"
                 fontSize={11}
+                value={yAxisLabel}
               />
             )}
-            </YAxis>
             {showTooltip && (
               <Tooltip
                 contentStyle={{
@@ -148,8 +146,8 @@ export function BarChart({
                 maxBarSize={40}
                 stackId={stacked ? 'stack' : undefined}
               >
-                {data.map((_, index) => (
-                  <Cell key={`cell-${index}`} fill={s.color || DEFAULT_COLORS[i % DEFAULT_COLORS.length]} />
+                {data.map((_, _index) => (
+                  <Cell key={`cell-${_index}`} fill={s.color || DEFAULT_COLORS[i % DEFAULT_COLORS.length]} />
                 ))}
               </Bar>
             ))}

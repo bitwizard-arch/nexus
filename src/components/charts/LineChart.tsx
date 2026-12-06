@@ -7,6 +7,7 @@ import {
   Tooltip,
   ResponsiveContainer,
   Legend,
+  Label,
 } from 'recharts'
 import { ReactNode } from 'react'
 import { Card } from '../ui/Card'
@@ -21,7 +22,7 @@ export interface LineChartSeries {
   color?: string
   strokeWidth?: number
   dot?: boolean
-  type?: 'line' | 'smooth'
+  type?: 'natural' | 'monotone' | 'step' | 'stepBefore' | 'stepAfter' | 'basis' | 'basisClosed' | 'basisOpen' | 'linear'
 }
 
 export interface LineChartProps {
@@ -80,33 +81,31 @@ export function LineChart({
               axisLine={{ stroke: 'var(--nexus-border)' }}
               tickLine={false}
               interval="preserveStartEnd"
-            >
-              {xAxisLabel && (
-                <XAxis.Label
-                  value={xAxisLabel}
-                  position="insideBottomRight"
-                  offset={-10}
-                  fill="var(--nexus-muted)"
-                  fontSize={11}
-                />
-              )}
-            </XAxis>
+            />
             <YAxis
               tick={{ fill: 'var(--nexus-muted)', fontSize: 11 }}
               axisLine={false}
               tickLine={false}
-            >
-              {yAxisLabel && (
-                <YAxis.Label
-                  value={yAxisLabel}
-                  angle={-90}
-                  position="insideTopLeft"
-                  offset={20}
-                  fill="var(--nexus-muted)"
-                  fontSize={11}
-                />
-              )}
-            </YAxis>
+            />
+            {xAxisLabel && (
+              <Label
+                value={xAxisLabel}
+                position="insideBottomRight"
+                offset={-10}
+                fill="var(--nexus-muted)"
+                fontSize={11}
+              />
+            )}
+            {yAxisLabel && (
+              <Label
+                angle={-90}
+                position="insideTopLeft"
+                offset={20}
+                fill="var(--nexus-muted)"
+                fontSize={11}
+                value={yAxisLabel}
+              />
+            )}
             {showTooltip && (
               <Tooltip
                 contentStyle={{
@@ -133,7 +132,7 @@ export function LineChart({
             {series.map((s, i) => (
               <Line
                 key={s.dataKey}
-                type={s.type || 'smooth'}
+                type={s.type || 'natural'}
                 dataKey={s.dataKey}
                 name={s.name}
                 stroke={s.color || DEFAULT_COLORS[i % DEFAULT_COLORS.length]}
@@ -222,11 +221,5 @@ function getAreaPath(points: { value: number; index: number }[], width: number, 
     })
     .join(' ')
 
-  const lastPoint = points[points.length - 1]
-  const firstPoint = points[0]
-  const lastX = width
-  const firstX = 0
-  const bottomY = height
-
-  return `${linePath} L ${lastX} ${bottomY} L ${firstX} ${bottomY} Z`
+  return `${linePath} L ${width} ${height} L 0 ${height} Z`
 }

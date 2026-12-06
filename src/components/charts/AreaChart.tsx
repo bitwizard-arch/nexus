@@ -82,8 +82,13 @@ export function AreaChart({
               axisLine={{ stroke: 'var(--nexus-border)' }}
               tickLine={false}
               interval="preserveStartEnd"
-            >
-              {xAxisLabel && (
+            />
+            <YAxis
+              tick={{ fill: 'var(--nexus-muted)', fontSize: 11 }}
+              axisLine={false}
+              tickLine={false}
+            />
+            {xAxisLabel && (
               <Label
                 value={xAxisLabel}
                 position="insideBottomRight"
@@ -92,23 +97,16 @@ export function AreaChart({
                 fontSize={11}
               />
             )}
-            </XAxis>
-            <YAxis
-              tick={{ fill: 'var(--nexus-muted)', fontSize: 11 }}
-              axisLine={false}
-              tickLine={false}
-            >
-              {yAxisLabel && (
+            {yAxisLabel && (
               <Label
-                value={yAxisLabel}
                 angle={-90}
                 position="insideTopLeft"
                 offset={20}
                 fill="var(--nexus-muted)"
                 fontSize={11}
+                value={yAxisLabel}
               />
             )}
-            </YAxis>
             {showTooltip && (
               <Tooltip
                 contentStyle={{
