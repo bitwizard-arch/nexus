@@ -61,7 +61,7 @@ src/
     ├── Dashboard/           ✅ Main overview with live data
     ├── Weather/             ✅ Detailed weather intelligence
     ├── Earthquake/          ✅ Live seismic monitoring
-    ├── Map/                 ⚠️ Placeholder (Phase 8)
+    ├── Map/                 ✅ Interactive Leaflet map (Phase 8)
     ├── News/                ⚠️ Placeholder (Phase 9)
     └── Finance/             ⚠️ Placeholder (Phase 10)
 ```
@@ -74,14 +74,15 @@ src/
 - **Branch:** main (up to date with origin/main)
 - **Working tree:** Clean (all changes committed)
 - **Recent Commits:**
-  1. `16418db` - chore: wire ToastProvider + import Leaflet CSS
-  2. `6416afd` - feat: phases 5-7 - complete component library, weather & earthquake modules with UI refinements
-  3. `81649e2` - feat: phase 7 - earthquake intelligence module complete
-  4. `b3103dd` - feat: phase 6 - weather intelligence module complete
-  5. `1acb8ff` - feat: phase 5 - reusable component library
-  6. `6577f45` - feat: phase 4 - dashboard with real weather data
-  7. `3858b2a` - feat: phase 2 - development environment setup
-  8. `4de03eb` - feat: phase 1 - project planning and architecture
+  1. `2b7e83c` - feat: phase 8 - interactive map module complete
+  2. `16418db` - chore: wire ToastProvider + import Leaflet CSS
+  3. `6416afd` - feat: phases 5-7 - complete component library, weather & earthquake modules with UI refinements
+  4. `81649e2` - feat: phase 7 - earthquake intelligence module complete
+  5. `b3103dd` - feat: phase 6 - weather intelligence module complete
+  6. `1acb8ff` - feat: phase 5 - reusable component library
+  7. `6577f45` - feat: phase 4 - dashboard with real weather data
+  8. `3858b2a` - feat: phase 2 - development environment setup
+  9. `4de03eb` - feat: phase 1 - project planning and architecture
 
 ---
 
@@ -136,15 +137,22 @@ src/
 
 ## Pending Features (Phases 8-10)
 
-### Phase 8: Interactive Map Module ⚠️
-**Status:** Placeholder only
+### Phase 8: Interactive Map Module ✅
+**Status:** Complete (commit `2b7e83c`)
 **Files:** `src/modules/Map/Map.tsx`
-**Required:**
-- Leaflet + React-Leaflet integration
-- Nepal-centered map with OpenStreetMap tiles
-- Layer controls (Standard, Satellite, Terrain)
-- Overlay markers for earthquakes, weather stations
-- GeoJSON layer support
+**Implemented:**
+- Leaflet + React-Leaflet integration with Nepal-centered map (28.39°N, 84.12°E)
+- Three tile layers: Standard (OpenStreetMap), Satellite (Esri), Terrain (OpenTopoMap)
+- Nepal boundary polygon overlay with dashed outline (26-31°N, 80-89°E)
+- Earthquake markers from USGS data, color-coded by magnitude (green<4, yellow 4-5, orange 5-6, red≥6)
+- Clickable markers with detailed popups (place, magnitude badge, depth, coordinates, relative time, USGS/Detail links)
+- Toggle earthquake overlay on/off with live count
+- Live stats panel: total events, Nepal region count, worldwide count, largest in Nepal
+- Magnitude legend: Major (M6+), Strong (M5-5.9), Moderate (M4-4.9), Minor (M<4)
+- Info cards: Nepal center coordinates, active layer, data source (USGS)
+- Responsive 600px height map container with maxBounds viscosity
+- Loading skeleton and error states with retry button
+- TypeScript clean (no new errors introduced)
 
 ### Phase 9: News Intelligence Module ⚠️
 **Status:** Placeholder only
@@ -199,8 +207,10 @@ src/
 2. **Add ToastProvider** to App.tsx for notification system ✅
 3. **Import Leaflet CSS** in index.css ✅
 
+### ✅ Completed (Priority 2)
+4. **Implement Phase 8** - Map Module with Leaflet ✅ (commit 2b7e83c)
+
 ### Short-term (Priority 2) — NEXT UP
-4. **Implement Phase 8** - Map Module with Leaflet
 5. **Implement Phase 9** - News Module with RSS feeds
 6. **Implement Phase 10** - Finance Module with NEPSE data
 
@@ -234,5 +244,5 @@ npm run lint
 ---
 
 *Report generated: 2026-12-07*
-*Last updated: 2026-12-07 (quick wins committed)*
+*Last updated: 2026-12-07 (Phase 8 Map complete)*
 *Project version: 0.1.0-alpha*
