@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import { ThemeProvider } from './store/ThemeContext'
+import { ToastProvider } from './components/feedback/Toast'
 import Layout from './components/Layout'
 import Dashboard from './modules/Dashboard/Dashboard'
 import Weather from './modules/Weather/Weather'
@@ -11,16 +12,18 @@ import Finance from './modules/Finance/Finance'
 function App() {
   return (
     <ThemeProvider>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="weather" element={<Weather />} />
-          <Route path="earthquake" element={<Earthquake />} />
-          <Route path="map" element={<Map />} />
-          <Route path="news" element={<News />} />
-          <Route path="finance" element={<Finance />} />
-        </Route>
-      </Routes>
+      <ToastProvider>
+        <Routes>
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="weather" element={<Weather />} />
+            <Route path="earthquake" element={<Earthquake />} />
+            <Route path="map" element={<Map />} />
+            <Route path="news" element={<News />} />
+            <Route path="finance" element={<Finance />} />
+          </Route>
+        </Routes>
+      </ToastProvider>
     </ThemeProvider>
   )
 }
